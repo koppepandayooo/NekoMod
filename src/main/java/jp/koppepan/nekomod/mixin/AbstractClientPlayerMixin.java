@@ -1,6 +1,7 @@
 package jp.koppepan.nekomod.mixin;
 
 import jp.koppepan.nekomod.features.modules.Module;
+import jp.koppepan.nekomod.features.modules.render.Cape;
 import jp.koppepan.nekomod.features.modules.render.SkinChanger;
 import jp.koppepan.nekomod.manager.ModuleManager;
 import net.minecraft.client.Minecraft;
@@ -21,6 +22,10 @@ public class AbstractClientPlayerMixin {
         Module m = ModuleManager.INSTANCE.getModuleByName("SkinChanger");
         if (m instanceof SkinChanger skinChanger && skinChanger.isEnabled()) {
             cir.setReturnValue(skinChanger.applyTo(cir.getReturnValue()));
+        }
+        Module c = ModuleManager.INSTANCE.getModuleByName("Cape");
+        if (c instanceof Cape cape && cape.isEnabled()) {
+            cir.setReturnValue(cape.applyTo(cir.getReturnValue()));
         }
     }
 }

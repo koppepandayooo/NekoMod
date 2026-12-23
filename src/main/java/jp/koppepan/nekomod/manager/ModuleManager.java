@@ -17,6 +17,7 @@ import jp.koppepan.nekomod.features.modules.hud.PlayerViewer;
 import jp.koppepan.nekomod.features.modules.hud.Watermark;
 import jp.koppepan.nekomod.features.modules.render.Ambience;
 import jp.koppepan.nekomod.features.modules.render.BlockHighlight;
+import jp.koppepan.nekomod.features.modules.render.Cape;
 import jp.koppepan.nekomod.features.modules.render.BreadCrumbs;
 import jp.koppepan.nekomod.features.modules.render.Fullbright;
 import jp.koppepan.nekomod.features.modules.render.NoRender;
@@ -75,6 +76,7 @@ public class ModuleManager {
         addModule(new PlayerViewer());
         addModule(new PlayerModel());
         addModule(new SkinChanger());
+        addModule(new Cape());
         addModule(new Keystrokes());
         addModule(new Scoreboard());
     }
