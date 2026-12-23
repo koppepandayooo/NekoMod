@@ -1,6 +1,7 @@
 package jp.koppepan.nekomod.mixin;
 
 import jp.koppepan.nekomod.features.modules.Module;
+import jp.koppepan.nekomod.features.modules.render.Cape;
 import jp.koppepan.nekomod.features.modules.render.SkinChanger;
 import jp.koppepan.nekomod.manager.ModuleManager;
 import net.minecraft.client.MinecraftClient;
@@ -33,16 +34,27 @@ public class AbstractClientPlayerEntityMixin {
         if (skinChanger != null) cir.setReturnValue(skinChanger.applySkin(cir.getReturnValue()));
     }
 
+    @Unique
+    private Cape nekomod$cape() {
+        if ((Object) this != MinecraftClient.getInstance().player) return null;
+        Module m = ModuleManager.INSTANCE.getModuleByName("Cape");
+        return (m instanceof Cape cape) ? cape : null;
+    }
+
     @Inject(method = "getCapeTexture", at = @At("RETURN"), cancellable = true)
     private void nekomod$capeTexture(CallbackInfoReturnable<Identifier> cir) {
         SkinChanger skinChanger = nekomod$skinChanger();
         if (skinChanger != null) cir.setReturnValue(skinChanger.applyCape(cir.getReturnValue()));
+        Cape cape = nekomod$cape();
+        if (cape != null) cir.setReturnValue(cape.applyCape(cir.getReturnValue()));
     }
 
     @Inject(method = "getElytraTexture", at = @At("RETURN"), cancellable = true)
     private void nekomod$elytraTexture(CallbackInfoReturnable<Identifier> cir) {
         SkinChanger skinChanger = nekomod$skinChanger();
         if (skinChanger != null) cir.setReturnValue(skinChanger.applyCape(cir.getReturnValue()));
+        Cape cape = nekomod$cape();
+        if (cape != null) cir.setReturnValue(cape.applyCape(cir.getReturnValue()));
     }
 
     @Inject(method = "getModel", at = @At("RETURN"), cancellable = true)
@@ -55,6 +67,11 @@ public class AbstractClientPlayerEntityMixin {
     // (逆に取得したスキンにマントが無ければ、元のマントも描画させない)。
     @Inject(method = "canRenderCapeTexture", at = @At("RETURN"), cancellable = true)
     private void nekomod$canRenderCape(CallbackInfoReturnable<Boolean> cir) {
+        Cape cape = nekomod$cape();
+        if (cape != null && cape.capeRenderOverride() != null) {
+            cir.setReturnValue(!((AbstractClientPlayerEntity) (Object) this).isInvisible());
+            return;
+        }
         SkinChanger skinChanger = nekomod$skinChanger();
         if (skinChanger == null) return;
         Boolean override = skinChanger.capeRenderOverride();
@@ -65,6 +82,11 @@ public class AbstractClientPlayerEntityMixin {
 
     @Inject(method = "canRenderElytraTexture", at = @At("RETURN"), cancellable = true)
     private void nekomod$canRenderElytra(CallbackInfoReturnable<Boolean> cir) {
+        Cape cape = nekomod$cape();
+        if (cape != null && cape.capeRenderOverride() != null) {
+            cir.setReturnValue(true);
+            return;
+        }
         SkinChanger skinChanger = nekomod$skinChanger();
         if (skinChanger == null) return;
         Boolean override = skinChanger.capeRenderOverride();

@@ -174,6 +174,8 @@ public final class Lang {
         register("setting.sneakPose", "Sneak Pose", "スニーク姿勢");
         register("setting.target", "Target", "対象");
         register("setting.targetPrefix", "Target: ", "対象: ");
+        register("module.Cape", "Cape", "マント");
+        register("description.Cape", "Changes your cape on your screen only.", "自分の画面だけマントを変えます。");
         register("module.SkinChanger", "SkinChanger", "スキン変更");
         register("description.SkinChanger", "Changes your skin on your screen only.", "自分の画面だけスキンを変えます。");
         register("setting.username", "Username", "ユーザー名");
