@@ -43,6 +43,7 @@ public class Interface extends Module {
     }
 
     public final BoolSetting windowTitle = new BoolSetting("windowTitle", true);
+    public final BoolSetting windowIcon = new BoolSetting("windowIcon", true);
     // Windowsのタイトルバーの色(DarkTitleBar.java参照)。AutoはWindowsの設定に追従。
     public enum TitleBarMode implements EnumSetting.Id {
         AUTO("Auto"), DARK("Dark"), LIGHT("Light");
@@ -98,6 +99,7 @@ public class Interface extends Module {
 
     @Override
     public void onTick() {
+        jp.koppepan.nekomod.util.WindowIcon.update();
         if (!disableNarrator.getValue() || mc.options == null) return;
         if (mc.options.narrator == NarratorMode.OFF) return;
         // 1.18.2のGameOptionsはプリミティブ/列挙フィールド直持ちなので直接書き換える。
@@ -109,6 +111,7 @@ public class Interface extends Module {
     protected List<Setting<?>> createSettings() {
         List<Setting<?>> list = new ArrayList<>();
         list.add(windowTitle);
+        list.add(windowIcon);
         list.add(darkTitleBar);
         list.add(mode);
         list.add(uiAnimation);

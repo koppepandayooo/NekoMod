@@ -30,6 +30,10 @@ NekoMod本体にチート系モジュールはありません。機能は別Mod�
 
 開発時はIDEから `runClient` で起動できます。
 
+## 取得元・参考元
+
+- ウィンドウアイコンの差し替え方式（`util/WindowIcon.java`）: Autism-Client の `AutismWindowBranding` を参考にした。
+
 ## ライセンス
 
 GPL-3.0。[LICENSE](LICENSE) を見てください。
