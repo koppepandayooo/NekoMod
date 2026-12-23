@@ -5,6 +5,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import jp.koppepan.nekomod.features.modules.Module;
 import jp.koppepan.nekomod.features.modules.ModuleCategory;
+import jp.koppepan.nekomod.features.setting.EnumSetting;
 import jp.koppepan.nekomod.features.setting.Setting;
 import jp.koppepan.nekomod.features.setting.StringSetting;
 import jp.koppepan.nekomod.manager.NotificationManager;
@@ -23,13 +24,29 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * 自分のマントだけを差し替える(自分の画面だけ、他の人には見えない)。
- * File PathにローカルのPNG(64x32のマント形式)を指定して使う。
- * デフォルトマントはデザインが決まったら追加する。
+ * Default: 同梱のマント(草色グラデに白猫)。
+ * File: File PathにローカルのPNG(64x32のマント形式)を指定して使う。
  * 差し替えはAbstractClientPlayerMixinからapplyTo()を通して行う。
  */
 public class Cape extends Module {
 
-    public final StringSetting filePath = new StringSetting("filePath", "");
+    public enum Mode implements EnumSetting.Id {
+        DEFAULT("Default"), FILE("File");
+
+        private final String id;
+        Mode(String id) { this.id = id; }
+        @Override public String saveId() { return id; }
+        @Override public String toString() { return id; }
+    }
+
+    public final EnumSetting<Mode> mode = new EnumSetting<>("mode", Mode.DEFAULT);
+    public final StringSetting filePath = new StringSetting("filePath", "")
+            .visible(() -> mode.getValue() == Mode.FILE);
+
+    private static final Identifier DEFAULT_ID =
+            Identifier.fromNamespaceAndPath("nekomod", "textures/cape.png");
+    private static final ClientAsset.Texture DEFAULT_TEXTURE =
+            new ClientAsset.ResourceTexture(DEFAULT_ID, DEFAULT_ID);
 
     private static final Identifier CAPE_ID = Identifier.fromNamespaceAndPath("nekomod", "dynamic/cape");
     private static final long LOAD_DELAY_MS = 800;
@@ -47,15 +64,16 @@ public class Cape extends Module {
 
     @Override
     protected List<Setting<?>> createSettings() {
-        return List.of(filePath);
+        return List.of(mode, filePath);
     }
 
     private String currentKey() {
-        return "file:" + filePath.getValue().trim();
+        return mode.getValue() == Mode.DEFAULT ? "default" : "file:" + filePath.getValue().trim();
     }
 
     @Override
     public void onTick() {
+        if (mode.getValue() == Mode.DEFAULT) return;
         String key = currentKey();
         if (key.equals(loadedKey) || key.equals(failedKey) || loading) {
             pendingKey = null;
@@ -75,7 +93,7 @@ public class Cape extends Module {
 
     /** 読み込み済みマントを元のスキンへ重ねて返す。未読み込みなら元のまま。 */
     public PlayerSkin applyTo(PlayerSkin original) {
-        ClientAsset.Texture cape = capeTexture;
+        ClientAsset.Texture cape = mode.getValue() == Mode.DEFAULT ? DEFAULT_TEXTURE : capeTexture;
         if (!isEnabled() || cape == null || original == null) return original;
         return new PlayerSkin(original.body(), cape, cape, original.model(), original.secure());
     }
