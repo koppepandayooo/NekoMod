@@ -145,6 +145,10 @@ public final class Lang {
         register("setting.bossbar", "Boss Bar", "ボスバー");
         register("setting.zoomFov", "Zoom FOV", "ズームFOV");
         register("setting.hold", "Hold", "長押し");
+        register("module.DiscordRPC", "DiscordRPC", "Discord RPC");
+        register("description.DiscordRPC", "Discord Rich Presence.", "Discordにプレイ状態を表示。");
+        register("setting.showServer", "Show Server", "サーバー名表示");
+        register("setting.buttons", "Buttons", "ボタン");
         register("module.Chat", "Chat", "チャット");
         register("description.Chat", "Chat timestamps, slide-in animation and unlimited history.", "チャットのタイムスタンプ・スライドアニメーション・履歴無制限。");
         register("setting.timestamps", "Timestamps", "タイムスタンプ");
