@@ -2,6 +2,7 @@ package jp.koppepan.nekomod.features.modules.render;
 
 import jp.koppepan.nekomod.features.modules.Module;
 import jp.koppepan.nekomod.features.modules.ModuleCategory;
+import jp.koppepan.nekomod.features.setting.EnumSetting;
 import jp.koppepan.nekomod.features.setting.Setting;
 import jp.koppepan.nekomod.features.setting.StringSetting;
 import jp.koppepan.nekomod.manager.NotificationManager;
@@ -18,13 +19,26 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * 自分のマントだけを差し替える(自分の画面だけ、他の人には見えない)。
- * File PathにローカルのPNG(64x32のマント形式)を指定して使う。
- * デフォルトマントはデザインが決まったら追加する。
+ * Default: 同梱のマント(草色グラデに白猫)。
+ * File: File PathにローカルのPNG(64x32のマント形式)を指定して使う。
  * 差し替えはAbstractClientPlayerEntityMixinからapplyCape()を通して行う。
  */
 public class Cape extends Module {
 
-    public final StringSetting filePath = new StringSetting("filePath", "");
+    public enum Mode implements EnumSetting.Id {
+        DEFAULT("Default"), FILE("File");
+
+        private final String id;
+        Mode(String id) { this.id = id; }
+        @Override public String saveId() { return id; }
+        @Override public String toString() { return id; }
+    }
+
+    public final EnumSetting<Mode> mode = new EnumSetting<>("mode", Mode.DEFAULT);
+    public final StringSetting filePath = new StringSetting("filePath", "")
+            .visible(() -> mode.getValue() == Mode.FILE);
+
+    private static final Identifier DEFAULT_TEXTURE = new Identifier("nekomod", "textures/cape.png");
 
     private static final long LOAD_DELAY_MS = 800;
 
@@ -41,15 +55,16 @@ public class Cape extends Module {
 
     @Override
     protected List<Setting<?>> createSettings() {
-        return List.of(filePath);
+        return List.of(mode, filePath);
     }
 
     private String currentKey() {
-        return "file:" + filePath.getValue().trim();
+        return mode.getValue() == Mode.DEFAULT ? "default" : "file:" + filePath.getValue().trim();
     }
 
     @Override
     public void onTick() {
+        if (mode.getValue() == Mode.DEFAULT) return;
         String key = currentKey();
         if (key.equals(loadedKey) || key.equals(failedKey) || loading) {
             pendingKey = null;
@@ -68,12 +83,13 @@ public class Cape extends Module {
     }
 
     public boolean isOverriding() {
-        return isEnabled() && capeTexture != null;
+        return isEnabled() && (mode.getValue() == Mode.DEFAULT || capeTexture != null);
     }
 
     /** 読み込み済みマントを返す。未読み込み・無効なら元のまま。 */
     public Identifier applyCape(Identifier original) {
-        return isOverriding() ? capeTexture : original;
+        if (!isOverriding()) return original;
+        return mode.getValue() == Mode.DEFAULT ? DEFAULT_TEXTURE : capeTexture;
     }
 
     /** 元のスキンにマントが無くても、読み込んだマントを描画させる。 */
