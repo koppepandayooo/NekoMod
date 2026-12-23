@@ -120,6 +120,7 @@ public final class Lang {
         register("setting.parallaxOverride", "Override (Minecraft UI)", "オーバーライド(マイクラのUIも)");
         register("setting.blur", "Blur", "ぼかし");
         register("setting.windowTitle", "Window Title", "ウィンドウタイトル");
+        register("setting.windowIcon", "Window Icon", "ウィンドウアイコン");
         register("setting.version", "Version", "バージョン");
         register("setting.fps", "FPS", "FPS");
         register("setting.ping", "Ping", "Ping");

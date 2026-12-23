@@ -45,6 +45,7 @@ public class Interface extends Module {
     }
 
     public final BoolSetting windowTitle = new BoolSetting("windowTitle", true);
+    public final BoolSetting windowIcon = new BoolSetting("windowIcon", true);
     public final EnumSetting<Language> mode = new EnumSetting<>("mode", Language.ENGLISH);
     // バニラUIの各所にアニメーションを追加する(第一弾: ホットバー選択枠のスライド、
     // InGameHudMixin参照)。ONのモジュール一覧に相乗りする形で今後増やしていく想定。
@@ -92,6 +93,7 @@ public class Interface extends Module {
     @Override
     @SuppressWarnings("unchecked")
     public void onTick() {
+        jp.koppepan.nekomod.util.WindowIcon.update();
         if (!disableNarrator.getValue() || mc.options == null) return;
         OptionInstance<NarratorStatus> narrator = mc.options.narrator();
         if (narrator.get() == NarratorStatus.OFF) return;
@@ -106,6 +108,7 @@ public class Interface extends Module {
     protected List<Setting<?>> createSettings() {
         List<Setting<?>> list = new ArrayList<>();
         list.add(windowTitle);
+        list.add(windowIcon);
         list.add(mode);
         list.add(uiAnimation);
         list.add(disableNarrator);
