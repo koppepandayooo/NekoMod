@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "nekomod",
+  "version": "${mod_version}",
+  "name": "NekoMod",
+  "description": "Client-side utility mod for Minecraft.",
+  "authors": ["koppepandayo"],
+  "contact": {},
+  "license": "GPL-3.0",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "jp.koppepan.nekomod.client.NekoModClient"
+    ]
+  },
+  "mixins": [
+    "nekomod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "java": ">=17"
+  },
+  "breaks": {
+    "koppemod": "*",
+    "koppesense": "*"
+  },
+  "custom": {
+    "nekomod:mod_version": "${mod_version}",
+    "nekomod:mc_version": "${minecraft_version}"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "jp.koppepan.nekomod.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [],
+  "client": [
+    "AbstractClientPlayerEntityMixin",
+    "ArmorFeatureRendererMixin",
+    "BackgroundRendererMixin",
+    "BipedEntityModelMixin",
+    "BossBarHudMixin",
+    "ChatHudMixin",
+    "ClientWorldTimeMixin",
+    "FontWidthMixin",
+    "GameRendererMixin",
+    "InGameHudMixin",
+    "LivingEntityMixin",
+    "LunarWorldViewMixin",
+    "MinecraftClientTitleMixin",
+    "ModelPartMixin",
+    "NarratorManagerMixin",
+    "NoRenderMixin",
+    "HudParallaxMixin",
+    "ParticleManagerMixin",
+    "PlayerEntityRendererMixin",
+    "PlayerListEntryMixin",
+    "ScoreboardHudMixin",
+    "TextRendererMixin",
+    "ToastManagerMixin",
+    "WeatherRenderingMixin",
+    "BossBarHudAccessor",
+    "ClientPlayerEntityMixin",
+    "ClientPlayerInteractionManagerMixin",
+    "ClientWorldMixin",
+    "SoundManagerMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
