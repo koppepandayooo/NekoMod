@@ -14,7 +14,7 @@ ClickGUIとHUDエディタを備えた、軽量なユーティリティModを目
 - ClickGUI / HUDエディタ（ドラッグで配置変更）
 - HUD: Watermark、ArrayList、Keystrokes、ArmorHud、Information、Scoreboard、PlayerViewer
 - Render: Fullbright、Zoom、BlockHighlight、Ambience、NoRender、BreadCrumbs、PlayerModel、SkinChanger、Cape（自分の画面だけマント変更）
-- Client: Interface、Chat、Notification、Font
+- Client: Interface、Chat、Notification、Font、DiscordRPC
 
 ## ダウンロード
 

@@ -4,6 +4,7 @@ import jp.koppepan.nekomod.features.modules.Module;
 import jp.koppepan.nekomod.features.modules.ModuleCategory;
 import jp.koppepan.nekomod.features.modules.client.Chat;
 import jp.koppepan.nekomod.features.modules.client.ClickGUI;
+import jp.koppepan.nekomod.features.modules.client.DiscordRPC;
 import jp.koppepan.nekomod.features.modules.client.FontModule;
 import jp.koppepan.nekomod.features.modules.client.HudModule;
 import jp.koppepan.nekomod.features.modules.client.Interface;
@@ -79,6 +80,7 @@ public class ModuleManager {
         addModule(new Cape());
         addModule(new Keystrokes());
         addModule(new Scoreboard());
+        addModule(new DiscordRPC());
     }
 
     /** モジュールを登録する(本体・アドオン共通)。同名が既にある場合は登録せず警告する。 */
