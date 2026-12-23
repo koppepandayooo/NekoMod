@@ -16,6 +16,19 @@ ClickGUIとHUDエディタを備えた、軽量なユーティリティModを目
 - Render: Fullbright、Zoom、BlockHighlight、Ambience、NoRender、BreadCrumbs、PlayerModel、SkinChanger、Cape（自分の画面だけマント変更）
 - Client: Interface、Chat、Notification、Font
 
+## ダウンロード
+
+[Releases](https://github.com/koppepandayooo/NekoMod/releases) から、使いたいMinecraftバージョン用のjarをダウンロードしてください。
+ウェブサイト: https://koppepandayooo.github.io/koppepandayo/nekomod/
+
+## 使い方
+
+1. Fabric LoaderとFabric APIを入れる
+2. ダウンロードしたjarを `mods` フォルダに入れる
+3. ゲーム内で `K` キーを押すとClickGUIが開く
+4. モジュールを左クリックでON/OFF、右クリックで設定を開く
+5. HUDの配置はHUDエディタでドラッグして変更できる
+
 ## アドオン
 
 NekoMod本体にチート系モジュールはありません。機能は別Modのアドオンとして追加できます。
